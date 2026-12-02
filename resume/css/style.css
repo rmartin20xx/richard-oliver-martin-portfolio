@@ -1,195 +1,63 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-
+:root {
+  color-scheme: dark;
+  --bg: #07172e;
+  --panel: #102b50;
+  --ink: #f4f7ff;
+  --muted: #b6c9e3;
+  --accent: #ffd02b;
+  --line: #315580;
 }
-
-body{
-    margin: auto;
-    width: 100%;
-    padding: 10px;
-    background: rgb(98, 98, 252);
-    min-height: 100vh;
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui,sans-serif }
+.wrap { width: min(1120px, 100%); margin-inline: auto; padding-inline: clamp(20px,5vw,60px) }
+header { background: #081b37; border-bottom: 1px solid var(--line) }
+nav { display: flex; align-items: center; justify-content: space-between; padding-block: 12px; gap: 16px }
+nav img { display: block; object-fit: contain }
+a { color: var(--accent); text-underline-offset: .22em }
+nav a { text-decoration: none }
+a:hover { text-decoration: underline }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.hero { background: radial-gradient(ellipse at 85% 50%,#18529a,transparent 55%),linear-gradient(125deg,#08172e,#102f65); border-bottom: 3px solid #2468bb }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: clamp(28px,6vw,72px) }
+h1,h2,h3,p { margin: 0 }
+h1 { font-size: clamp(42px,6vw,78px); line-height: 1.02; letter-spacing: -.055em }
+.kicker { color: var(--accent); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .2em; margin-bottom: 12px }
+.role { color: var(--accent); font-size: clamp(17px,2vw,25px); margin: 12px 0 20px }
+.cta { display: inline-block; padding: 9px 16px; background: var(--accent); color: var(--bg); border-radius: 7px; font-weight: 700; text-decoration: none }
+.portrait { width: clamp(100px,23vw,242px); aspect-ratio: 1; object-fit: cover; object-position: center 32%; border-radius: 16px; border: 3px solid var(--accent) }
+.layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: clamp(24px,5vw,64px); padding-block: 42px }
+.layout section + section { margin-top: 32px }
+h2 { font-size: 23px; letter-spacing: -.035em; margin-bottom: 12px }
+h3 { font-size: 17px; line-height: 1.4; margin-bottom: 3px }
+p { color: var(--muted) }
+.date { font-size: 13px; color: var(--accent); margin-bottom: 4px }
+.timeline { padding: 0 0 0 19px; margin: 0 0 0 4px; border-left: 1px solid var(--line); list-style: none }
+.timeline li { position: relative; padding-bottom: 22px }
+.timeline li:last-child { padding-bottom: 0 }
+.timeline li::before { content: ''; position: absolute; left: -24px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent) }
+aside { align-self: start; background: var(--panel); border: 1px solid var(--line); padding: 24px; border-radius: 14px; overflow-wrap: anywhere }
+aside section + section { border-top: 1px solid var(--line); padding-top: 18px }
+.meters { list-style: none; padding: 0; margin: 0 }
+.meters li + li { margin-top: 8px }
+.meters li div { display: flex; justify-content: space-between; gap: 6px }
+.meters span { font-size: 13px; color: var(--muted) }
+meter { display: block; width: 100%; height: 8px; border: 0; background: var(--line); border-radius: 6px; overflow: hidden }
+meter::-webkit-meter-bar { background: var(--line); border: none }
+meter::-webkit-meter-optimum-value { background: var(--accent) }
+meter::-moz-meter-bar { background: var(--accent) }
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; padding-block: 24px }
+  .intro { flex-wrap: wrap-reverse; justify-content: flex-start; gap: 16px }
+  .portrait { width: 108px }
 }
-
-.container{
-    position:relative;
-    background: #fff;
-    border-radius: 40px;
-    display: grid;
-    width: 100%;
-    max-width: 1120px;
-    margin: auto;
-    grid-template-columns: minmax(260px, 38%) minmax(0, 1fr);
-    box-shadow: 0 35px 55px rgba(0,0,0,1.0);
-}
-
-.container  h2{
-    text-transform: uppercase;
-    text-decoration: underline;
-    font-size: 20px;
-}
-
-.container .left-side{
-    position: relative;
-    background: cornflowerblue;
-    padding: 20px;
-    border-top-left-radius: 40px;
-    border-bottom-left-radius: 40px;
-}
-
-.name{
-    text-align: center;
-    font-weight: 700;
-}
-.profile-photo{
-    margin: auto;
-    width: 80%;
-
-    padding: 10px;
-    /* width: 200px;
-    height: 200px;
-    left: auto;
-    right: auto;
-    border: 20px; */
-
-}
-.profile-photo img{
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    border-radius: 40px;
-    box-shadow: 0 15px 25px rgba(0,0,0,1.0);
-    
-}
-
-.name h1{
-    color: #fff;
-    text-transform: uppercase;
-    padding-top: 40px;
-    font-size: 35px;
-    font-weight: 700;
-    text-indent: 1px;
-}
-
-.name h2{
-    color: #fff;
-    text-transform: capitalize;
-    font-size: 20px;
-}
-
-
-.contact-info{
-    padding-top: 40px;   
-}
-
-.contact-info h2{
-    color: #fff;
-}
-
-.title{
-    color: #fff;
-    text-transform: uppercase;
-    font-weight: 600px;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-.contact-info ul li{
-    position: relative;
-    list-style: none;
-    margin: 10px 0;
-    cursor: pointer;
-}
-
-.contact-info ul li .icon{
-    display: inline-block;
-    width: 30px;
-    font-size: 18px;
-
-}
-
-.contact-info ul li span{
-    color: #fff;
-    font-weight: 300;
-}
-
-.education h4{
-    color: #fff;
-    font-size: 18px;
-}
-.education h5{
-    color: #fff;
-}
-
-.language .percent{
-    position: relative;
-    width: 100%;
-    height: 6px;
-    background: rgb(255, 255, 255);
-    display: block;
-    margin-top: 5px;;
-}
-
-.language ul li div{
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    background: #b9ce00;
-}
-
-
-.container .right-side{
-    position: relative;
-    background: rgb(239, 243, 252);
-    padding: 40px;
-    
-    border-top-right-radius: 40px;
-    border-bottom-right-radius: 40px;
-}
-
-.right-side div{
-    margin-right: 20px;
-
-}
-
-.professional-skills .box{
-    position: relative;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    justify-content: center;
-    align-items: center;
-}
-
-.professional-skills .box h4{
-    font-size: 20px;
-    text-transform: uppercase;
-    color: #848c99;
-    font-weight: 500;
-
-}
-
-.professional-skills .box .percent{
-    position: relative;
-    width: 100%;
-    height: 10px;
-    background: #848c99;
-}
-
-.percent div{
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 100%;
-    background: #b9ce00;
-}
-
-@media (max-width: 720px) {
-    .container { grid-template-columns: minmax(0,1fr); }
-    .container .left-side, .container .right-side { border-radius: 0; padding: 22px; }
-    .profile-photo { max-width: 240px; }
-    .right-side div { margin-right: 0; }
+@media print {
+  :root { color-scheme: light; --bg: white; --ink: #12253a; --muted: #334354; --accent: #17436d; --panel: white; --line: #a7b3be }
+  header,.cta { display: none }
+  .hero { background: white }
+  .wrap { padding-inline: 0 }
+  .intro { padding-block: 12px }
+  .portrait { width: 80px }
+  h1 { font-size: 32px }
+  .layout { grid-template-columns: 1.6fr 1fr; gap: 20px }
+  .timeline li,aside section { break-inside: avoid }
 }
