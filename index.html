@@ -21,19 +21,92 @@
 <li><strong>JavaScript game development</strong> — Computer opponents in Tic Tac Toe and touch controls in Snake Arcade.</li>
 <li><strong>AI-assisted development (learning)</strong> — Exploring layout ideas and troubleshooting display issues.</li>
 </ul></article></section><section class="wrap section" id="contact"><div class="panel"><h2>Connect on GitHub</h2><a class="btn" href="https://github.com/rmartin20xx">GitHub profile ↗</a></div></section></main><footer><div class="wrap">© 2026 Richard Oliver Martin</div></footer><script>
-const projects=[['Universal Corporate ERP (Project Akuma)','Systems','ERP','V3.2 multi-company ERP prototype covering HR, attendance, payroll, accounting and operations.'],['Clinic Care System','Systems','+','Clinic workflow demo with staff sign-in and fictional records.','https://rmartin20xx.github.io/clinic_care_system/','assets/cliniccare.webp', 'Clinic Care System dashboard screenshot'],['MERS WonderCare','Web','WonderCare','Nursery and preschool website with admissions, a photo gallery, school news and information about the WonderCare childcare programme.','https://enhanceminiprojectone.netlify.app/','assets/mers.webp'],['Farm2Home','Web','Farm2Home','Farm-to-home e-commerce portfolio project (2023, modernized 2026). Responsive catalogue, shared shopping cart, demo checkout and customer feedback. HTML5, CSS3, JavaScript and Netlify.','https://farm2homemp2.netlify.app/','assets/farm2home.png'],['Tic Tac Toe','Games','XO','Play against the computer or a friend on one device. Track wins and draws across rounds.','games/tic-tac-toe/','assets/tictactoe.webp','Tic Tac Toe game artwork'],['Snake Arcade','Games','Snake','Steer with swipes, arrow keys or touch controls. Choose your speed and beat your personal best.','games/snake/','assets/snake.webp','Snake Arcade cover'],['Student Records','Systems','Registrar','Explore a fictional student directory. Search, sort, add and edit records in a browser-based demo of the PHP and MySQL project.','apps/student-records/','assets/registrar.webp','Student Records cover'],['PSE Signal Lab','Systems','PSE Signal Lab','Philippine stock research dashboard with daily forecasts, a watchlist, historical backtesting, and paper trading. Try the demo or sync daily prices with your own EODHD key.','apps/pse-signal-lab/'],['AI IT Support Ticket Assistant','Systems','IT Support','Interactive help desk demo with employee, technician, and admin views. Try rule-based ticket triage, assignment, and resolution with sample data.','https://rovm-it-support.netlify.app/']];
+const projects=[
+  {
+    "name": "Universal Corporate ERP (Project Akuma)",
+    "category": "Systems",
+    "art": "ERP",
+    "desc": "V3.2 multi-company ERP prototype covering HR, attendance, payroll, accounting and operations."
+  },
+  {
+    "name": "Clinic Care System",
+    "category": "Systems",
+    "art": "+",
+    "desc": "Clinic workflow demo with staff sign-in and fictional records.",
+    "demo": "https://rmartin20xx.github.io/clinic_care_system/",
+    "screenshot": "assets/cliniccare.webp",
+    "screenshotAlt": "Clinic Care System dashboard screenshot"
+  },
+  {
+    "name": "MERS WonderCare",
+    "category": "Web",
+    "art": "WonderCare",
+    "desc": "Nursery and preschool website with admissions, a photo gallery, school news and information about the WonderCare childcare programme.",
+    "demo": "https://enhanceminiprojectone.netlify.app/",
+    "screenshot": "assets/mers.webp"
+  },
+  {
+    "name": "Farm2Home",
+    "category": "Web",
+    "art": "Farm2Home",
+    "desc": "Farm-to-home e-commerce portfolio project (2023, modernized 2026). Responsive catalogue, shared shopping cart, demo checkout and customer feedback. HTML5, CSS3, JavaScript and Netlify.",
+    "demo": "https://farm2homemp2.netlify.app/",
+    "screenshot": "assets/farm2home.png"
+  },
+  {
+    "name": "Tic Tac Toe",
+    "category": "Games",
+    "art": "XO",
+    "desc": "Play against the computer or a friend on one device. Track wins and draws across rounds.",
+    "demo": "games/tic-tac-toe/",
+    "screenshot": "assets/tictactoe.webp",
+    "screenshotAlt": "Tic Tac Toe game artwork"
+  },
+  {
+    "name": "Snake Arcade",
+    "category": "Games",
+    "art": "Snake",
+    "desc": "Steer with swipes, arrow keys or touch controls. Choose your speed and beat your personal best.",
+    "demo": "games/snake/",
+    "screenshot": "assets/snake.webp",
+    "screenshotAlt": "Snake Arcade cover"
+  },
+  {
+    "name": "Student Records",
+    "category": "Systems",
+    "art": "Registrar",
+    "desc": "Explore a fictional student directory. Search, sort, add and edit records in a browser-based demo of the PHP and MySQL project.",
+    "demo": "apps/student-records/",
+    "screenshot": "assets/registrar.webp",
+    "screenshotAlt": "Student Records cover"
+  },
+  {
+    "name": "PSE Signal Lab",
+    "category": "Systems",
+    "art": "PSE Signal Lab",
+    "desc": "Philippine stock research dashboard with daily forecasts, a watchlist, historical backtesting, and paper trading. Try the demo or sync daily prices with your own EODHD key.",
+    "demo": "apps/pse-signal-lab/"
+  },
+  {
+    "name": "AI IT Support Ticket Assistant",
+    "category": "Systems",
+    "art": "IT Support",
+    "desc": "Interactive help desk demo with employee, technician, and admin views. Try rule-based ticket triage, assignment, and resolution with sample data.",
+    "demo": "https://rovm-it-support.netlify.app/"
+  }
+];
 function showFeaturedProject() {
-  const candidates = projects.filter(([, category, , , , url, image]) =>
-    (category === 'Web' || category === 'Systems') && url && image
+  const candidates = projects.filter(({category, demo, screenshot}) =>
+    (category === 'Web' || category === 'Systems') && demo && screenshot
   );
   if (!candidates.length) return;
   let choices = candidates;
   try {
     const previous = sessionStorage.getItem('lastFeaturedProject');
-    const others = candidates.filter(project => project[0] !== previous);
+    const others = candidates.filter(project => project.name !== previous);
     if (others.length) choices = others;
   } catch {}
-  const [name, , , , , url, image, alt] = choices[Math.floor(Math.random() * choices.length)];
+  const {name, demo: url, screenshot: image, screenshotAlt: alt} = choices[Math.floor(Math.random() * choices.length)];
   const feature = document.querySelector('.feature');
   const preview = feature.querySelector('img');
   preview.src = image;
@@ -43,4 +116,4 @@ function showFeaturedProject() {
   try { sessionStorage.setItem('lastFeaturedProject', name); } catch {}
 }
 showFeaturedProject();
-let active='All';const grid=document.querySelector('#projects-grid');function render(){const q=document.querySelector('#search').value.toLowerCase();grid.replaceChildren();for(const [name,category,art,desc,demo,screenshot,screenshotAlt] of projects.filter(p=>(active==='All'||p[1]===active)&&p.join(' ').toLowerCase().includes(q))){const card=document.createElement('article');card.className='card';for(const [tag,cls,value] of [['div','art',art],['span','tag',category],['h3','',name],['p','',desc]]){const el=document.createElement(tag);el.className=cls;el.textContent=value;card.append(el)}if(screenshot){const artEl=card.querySelector('.art');const img=document.createElement('img');img.alt=screenshotAlt || name+' homepage screenshot';artEl.classList.add('has-screenshot');img.addEventListener('load',()=>artEl.replaceChildren(img));img.src=screenshot}if(demo){const a=document.createElement('a');a.href=demo;a.target='_blank';a.rel='noopener noreferrer';a.className='btn';a.textContent=category==='Games'?'Play game ↗':name==='MERS WonderCare'?'Visit website ↗':'Open live demo ↗';card.append(a)}else if(!demo){const s=document.createElement('span');s.className='tag';s.textContent='Public demo coming soon';card.append(s)}grid.append(card)}if(!grid.children.length)grid.textContent='No matching projects.'}document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));document.querySelector('#search').addEventListener('input',render);render();</script></body></html>
+let active='All';const grid=document.querySelector('#projects-grid');function render(){const q=document.querySelector('#search').value.toLowerCase();grid.replaceChildren();for(const {name,category,art,desc,demo,screenshot,screenshotAlt} of projects.filter(p=>(active==='All'||p.category===active)&&Object.values(p).join(' ').toLowerCase().includes(q))){const card=document.createElement('article');card.className='card';for(const [tag,cls,value] of [['div','art',art],['span','tag',category],['h3','',name],['p','',desc]]){const el=document.createElement(tag);el.className=cls;el.textContent=value;card.append(el)}if(screenshot){const artEl=card.querySelector('.art');const img=document.createElement('img');img.alt=screenshotAlt || name+' homepage screenshot';artEl.classList.add('has-screenshot');img.addEventListener('load',()=>artEl.replaceChildren(img));img.src=screenshot}if(demo){const a=document.createElement('a');a.href=demo;a.target='_blank';a.rel='noopener noreferrer';a.className='btn';a.textContent=category==='Games'?'Play game ↗':name==='MERS WonderCare'?'Visit website ↗':'Open live demo ↗';card.append(a)}else if(!demo){const s=document.createElement('span');s.className='tag';s.textContent='Public demo coming soon';card.append(s)}grid.append(card)}if(!grid.children.length)grid.textContent='No matching projects.'}document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));document.querySelector('#search').addEventListener('input',render);render();</script></body></html>
