@@ -8,6 +8,8 @@ I build websites and browser-based tools for clinics, schools, and businesses. T
 
 | Project | What you can explore |
 | --- | --- |
+| [AI IT Support Ticket Assistant](https://rovm-it-support.netlify.app/) | Submit a sample ticket, see how the triage rules classify it, and follow it through assignment and resolution. |
+| [PSE Signal Lab](https://rovm.netlify.app/apps/pse-signal-lab/) | Explore Philippine stock data, backtest a strategy, and practice with paper trades. |
 | [Farm2Home](https://farm2homemp2.netlify.app/) | Browse a produce catalogue, add items to a cart, and try a demo checkout. |
 | [MERS WonderCare](https://enhanceminiprojectone.netlify.app/) | Explore a nursery and preschool website with admissions, school news, and a photo gallery. |
 | [Clinic Care System](https://rmartin20xx.github.io/clinic_care_system/) | Open the clinic workflow demo, which uses fictional records. |
