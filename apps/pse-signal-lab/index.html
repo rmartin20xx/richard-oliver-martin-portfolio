@@ -16,6 +16,7 @@
 th,td{padding:.55rem .45rem;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
 td button{padding:.22rem .4rem;color:var(--teal)}.sync{margin:0 0 1rem}.sync form{display:flex;align-items:end;gap:.65rem;flex-wrap:wrap;margin:.8rem 0}
 .sync .field input{max-width:none;width:min(240px,75vw)}.sync p{font-size:.88rem}.top a{color:var(--muted);font-size:.85rem;text-decoration:none}
+.score-example{border:1px solid var(--line);border-radius:10px;padding:.75rem;display:grid;gap:.45rem;background:#0d1524}.score-example h3{margin:0;font-size:.95rem}.score-example p{font-size:.88rem}.score-example button{justify-self:start;font-size:.88rem}
 @media(max-width:850px){.workspace-panels{grid-template-columns:1fr}}
 </style>
 </head>
@@ -45,7 +46,16 @@ td button{padding:.22rem .4rem;color:var(--teal)}.sync{margin:0 0 1rem}.sync for
 <section class="card"><h2>Watchlist</h2><div class="table-wrap"><table>
 <thead><tr><th>Ticker</th><th>Close</th><th>Change</th><th>Chance up</th><th>Last session</th><th>Source</th></tr></thead>
 <tbody id="watchlist"></tbody></table></div></section>
-<section class="card"><h2>Prediction Scorecard</h2><p id="scoreSummary" class="muted"></p>
+<section class="card" id="prediction-scorecard"><h2>Prediction Scorecard</h2>
+<div class="score-example">
+<h3>Try an example · Synthetic prices</h3>
+<p class="muted">No API key needed. This example does not count toward recorded PSE accuracy.</p>
+<p id="demoForecast"></p>
+<button id="demoOutcomeButton" type="button" aria-controls="demoOutcome" aria-expanded="false">Reveal next session</button>
+<p id="demoOutcome" role="status"></p>
+</div>
+<h3 style="margin:0;font-size:.95rem">Recorded PSE forecasts</h3>
+<p id="scoreSummary" class="muted"></p>
 <div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Recorded for</th><th>Chance up</th><th>Outcome</th></tr></thead><tbody id="scorecard"></tbody></table></div>
 <small>Stores forecasts on this browser only when EODHD supplies the current Manila date’s completed session after 4 PM. Sync again after the next session to see the outcome.</small>
 </section>
@@ -156,8 +166,30 @@ function parseCsv(content,symbol){
   }
   return groups;
 }
-const datasets = new Map([['JFC',{bars:demo(230,17),sample:true}],['SM',{bars:demo(900,28),sample:true}],['BDO',{bars:demo(120,39),sample:true}]]);
+const jfcDemo = demo(230,17);
+const datasets = new Map([['JFC',{bars:jfcDemo,sample:true}],['SM',{bars:demo(900,28),sample:true}],['BDO',{bars:demo(120,39),sample:true}]]);
 let ticker = 'JFC',range = 90,fee = .003,replay = null,visible = [],importError = '';
+function initScoreExample(){
+  // Hold out the next session: the forecast only uses bars through the cutoff.
+  const history = jfcDemo.slice(0,120);
+  const cutoff = history.at(-1);
+  const next = jfcDemo[history.length];
+  const p = analyze(history,0).p;
+  const higher = next.close > cutoff.close;
+  const prediction = p >= .5 ? 'higher' : 'flat or lower';
+  const match = (p >= .5) === higher;
+  el('demoForecast').textContent = 'Sample JFC · ' + cutoff.date + ' close: ' + money(cutoff.close) +
+    '. Forecast: ' + pct(p) + ' chance of a higher close (prediction: ' + prediction + ').';
+  const button = el('demoOutcomeButton');
+  const outcome = el('demoOutcome');
+  button.onclick = () => {
+    const show = button.getAttribute('aria-expanded') === 'false';
+    button.setAttribute('aria-expanded',String(show));
+    button.textContent = show ? 'Hide next session' : 'Reveal next session';
+    outcome.textContent = show ? 'Next sample session (' + next.date + '): ' + money(next.close) +
+      ' (' + (higher ? 'higher' : 'flat or lower') + '). The prediction ' + (match ? 'matched' : 'did not match') + ' this outcome.' : '';
+  };
+}
 function selectTicker(){
   el('ticker').replaceChildren(...[...datasets.keys()].sort().map(symbol => new Option(symbol,symbol)));
   el('ticker').value = ticker;
@@ -420,6 +452,7 @@ el('template').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
 window.addEventListener('resize',drawChart);
+initScoreExample();
 selectTicker();
 render();
 </script>
